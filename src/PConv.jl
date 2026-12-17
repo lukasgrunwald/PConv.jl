@@ -28,6 +28,10 @@ export versionized_path, find_project_root
 export overprint
 export pinclude, rinclude
 
+# Plotting setup (PyPlot is loaded in the caller's scope, not in PConv)
+include("plot_setup.jl")
+export @plot_setup
+
 using Reexport
 
 @reexport using UnPack
