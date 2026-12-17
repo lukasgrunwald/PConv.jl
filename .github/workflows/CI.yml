@@ -2,20 +2,15 @@ name: Unit Tests
 on: [push, pull_request, workflow_dispatch]
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        julia-version: ['1.7', '1.9']
-        julia-arch: [x64]
-        os: [ubuntu-latest] # [ubuntu-latest, windows-latest, macOS-latest]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: julia-actions/setup-julia@latest
+      - uses: julia-actions/setup-julia@v2
         with:
-          version: ${{ matrix.julia-version }}
-      - uses: julia-actions/cache@v1
-      - uses: julia-actions/julia-buildpkg@latest
-      - uses: julia-actions/julia-runtest@latest
+          version: '1' # Latest stable release (Julia <= 1.9 no longer runs on ubuntu-latest)
+      - uses: julia-actions/cache@v2
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
   register:
     needs: test # Only run this once test is completed
     if: github.ref == 'refs/heads/master' # Only run the registrator if the Job is run on master
@@ -27,4 +22,3 @@ jobs:
         localregistry: git@github.com:lukasgrunwald/CondMatRegistry.git
         ssh_keys: |
            ${{ secrets.REGISTRY_DEPLOY }}
-    
