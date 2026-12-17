@@ -51,3 +51,11 @@ Convenience functions for generating and handling (versioned) paths
 Modules = [PConv]
 Pages = ["customIO.jl"]
 ```
+# Plotting
+
+Plotting setup via a macro, which loads `PyPlot` in the caller's global scope. Projects using it must provide `PyPlot`, `PyCall` and `LaTeXStrings` themselves.
+
+```@autodocs
+Modules = [PConv]
+Pages = ["plot_setup.jl"]
+```
